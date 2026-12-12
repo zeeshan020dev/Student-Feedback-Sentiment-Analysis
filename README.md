@@ -1,271 +1,117 @@
 # Student Feedback Sentiment Analysis: Basic RNN vs LSTM
 
-A deep learning-based Natural Language Processing (NLP) project comparing **Basic Recurrent Neural Network (RNN)** and **Long Short-Term Memory (LSTM)** architectures for binary sentiment classification of student feedback.
+A deep learning project comparing a **Basic Recurrent Neural Network (RNN)** and a **Long Short-Term Memory (LSTM)** model for binary sentiment classification of student feedback.
 
-The models classify student feedback into two sentiment categories:
+The models classify feedback as:
+- **Negative** (label: 0)
+- **Positive** (label: 1)
 
-- Positive
-- Negative
+Both models are implemented in PyTorch and trained from random initialization.
 
-## 1. Project Overview and Objectives
+## 1. Project Objectives
 
-This project explores the application of deep learning and recurrent neural networks to sentiment analysis of student feedback.
-
-The primary objective is to develop and compare two recurrent neural network architectures, Basic RNN and LSTM, to identify sentiment patterns in textual feedback.
-
-### Objectives
-
-- Understand the application of Recurrent Neural Networks in NLP.
-- Implement a Basic RNN for sentiment classification.
-- Implement an LSTM model and compare its performance with Basic RNN.
-- Preprocess and tokenize textual student feedback.
-- Evaluate both models using standard classification metrics.
-- Understand the differences between simple recurrent architectures and LSTM networks.
+- Apply recurrent neural networks to a natural language processing task.
+- Implement and train a Basic RNN and an LSTM.
+- Preprocess and tokenize student feedback.
+- Compare both models using the same training, validation, and test splits.
+- Evaluate performance using accuracy, precision, recall, F1-scores, and confusion matrices.
 
 ## 2. Problem Statement
 
-Student feedback provides valuable information about educational experiences, teaching quality, and institutional performance.
+Student feedback can provide useful insight into teaching, facilities, and learning experiences. Manually reviewing large volumes of comments can be time-consuming.
 
-However, manually analyzing large amounts of textual feedback can be time-consuming.
+This project explores an educational prototype that automatically classifies textual student feedback as positive or negative and compares two recurrent neural network architectures.
 
-This project investigates how deep learning models can automatically classify student feedback into positive and negative sentiment categories.
+## 3. Dataset
 
-The goal is to build an educational sentiment-classification prototype and compare the performance of Basic RNN and LSTM models on an unseen test dataset.
+The project uses a third-party student feedback dataset:
 
-## 3. Dataset Information
+- **Cleaned dataset:** [Hannes111/student_feedback_sentiment – Hugging Face](https://huggingface.co/datasets/Hannes111/student_feedback_sentiment)
+- **Original dataset:** [Student Feedback Dataset – Kaggle](https://www.kaggle.com/datasets/brarajit18/student-feedback-dataset)
 
-The project uses a publicly available student feedback dataset.
+The notebook expects a CSV file named `student_feedback_sentiment.csv` with the required text and sentiment fields. The CSV is **not included** in this repository; download it from the dataset source and upload it when prompted by the notebook.
 
-**Cleaned dataset source:**  
-[Student Feedback Sentiment Dataset – Hugging Face](https://huggingface.co/datasets/Hannes111/student_feedback_sentiment)
+### Preprocessing
 
-**Original dataset source:**  
-[Student Feedback Dataset – Kaggle](https://www.kaggle.com/datasets/brarajit18/student-feedback-dataset)
+The notebook:
+- Retains positive and negative records and excludes neutral records.
+- Removes empty, invalid, and duplicate records.
+- Converts sentiment labels to binary values.
+- Builds the vocabulary using training data only.
+- Tokenizes and pads text sequences.
 
-### Dataset Preprocessing
+The dataset is public/third-party data, not feedback personally collected by the author. Check the dataset's licence and terms, and provide appropriate attribution before redistributing it.
 
-The notebook expects the following CSV file:
+## 4. Models and Methodology
 
-`student_feedback_sentiment.csv`
+### Basic RNN
 
-The dataset contains textual feedback and sentiment labels. During preprocessing:
+The Basic RNN processes tokens sequentially and uses a recurrent hidden state to represent information from the sequence.
 
-- Positive and negative sentiment records are retained.
-- Neutral sentiment records are excluded.
-- Empty and invalid records are removed.
-- Duplicate records are excluded.
-- Sentiment labels are converted into binary numerical values.
+### LSTM
 
-### Sentiment Classes
+The LSTM uses input, forget, and output gates to manage information over a sequence and learn longer-term dependencies.
 
-| Sentiment | Numerical Label |
-|---|---:|
-| Negative | 0 |
-| Positive | 1 |
+### Shared experimental setup
 
-**Note:** This is a third-party dataset, not personally collected student feedback. The dataset is not included in this repository. Download it from the original source and follow its licensing and attribution requirements before redistribution.
-
-## 4. Deep Learning Architectures
-
-This project implements two recurrent neural network architectures using **PyTorch**.
-
-### 4.1 Basic Recurrent Neural Network (RNN)
-
-A Basic RNN processes sequential text data by maintaining a hidden state that carries information from previous time steps.
-
-It is used as the baseline architecture for the sentiment-classification task.
-
-### 4.2 Long Short-Term Memory (LSTM)
-
-LSTM is a recurrent neural network architecture designed to capture longer-term dependencies in sequential data.
-
-It uses specialized gates to control the flow of information and help address the vanishing gradient problem associated with traditional RNNs.
-
-### Model Workflow
-
-1. Load and preprocess the student feedback dataset.
-2. Convert text into tokens.
-3. Build a vocabulary using training data only.
-4. Convert textual feedback into numerical sequences.
-5. Pad sequences and prepare PyTorch datasets.
-6. Split the dataset into training, validation, and testing sets.
-7. Train the Basic RNN and LSTM models.
-8. Select the best model checkpoints using validation macro F1-score.
-9. Evaluate both models on the same held-out test set.
-10. Compare their classification performance.
-
-### Experimental Configuration
-
-- Binary sentiment classification.
-- Stratified dataset split: 70% training, 15% validation, and 15% testing.
-- Same data splits and vocabulary for both models.
-- Randomly initialized embeddings and recurrent layers.
-- No pretrained language model.
+Both models use:
+- The same cleaned dataset and stratified **70% training / 15% validation / 15% test** split.
+- The same vocabulary and sequence preprocessing.
+- Randomly initialized embeddings and recurrent layers; no pretrained language model.
+- Embedding dimension: 64.
+- Hidden dimension: 64.
+- Maximum sequence length: 80.
+- Batch size: 32.
+- Adam optimizer with learning rate 0.001.
 - `BCEWithLogitsLoss` with positive-class weighting.
-- Packed sequences to prevent padding from affecting the final recurrent state.
-- Best checkpoint selected using validation macro F1-score.
+- Early stopping/checkpoint selection based on validation macro F1.
+- Packed sequences to avoid processing padded positions as real tokens.
 
-### Technologies Used
+The random seed is 42. See [Artifacts/config.json](Artifacts/config.json) for the saved configuration.
 
-- Python
-- PyTorch
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- Google Colab
-- Jupyter Notebook
+## 5. Results
 
-## 5. Model Evaluation Results
+The reported evaluation uses a held-out test set of **77 examples**: 20 negative and 57 positive.
 
-Both models were evaluated using the same held-out test dataset containing **77 examples**:
-
-- Negative: 20
-- Positive: 57
-
-### 5.1 Overall Performance
+### Model comparison
 
 | Metric | Basic RNN | LSTM |
 |---|---:|---:|
 | Accuracy | 76.62% | 77.92% |
-| Positive Precision | 86.79% | 84.48% |
-| Positive Recall | 80.70% | 85.96% |
-| Positive F1-Score | 83.64% | 85.22% |
-| Macro F1-Score | 71.36% | 70.81% |
-| Weighted F1-Score | 77.26% | 77.74% |
-| Observed Training Time | 2.83 s | 1.72 s |
+| Positive precision | 86.79% | 84.48% |
+| Positive recall | 80.70% | 85.96% |
+| Positive F1-score | 83.64% | 85.22% |
+| Macro F1-score | 71.36% | 70.81% |
+| Weighted F1-score | 77.26% | 77.74% |
+| Observed training time | 2.83 s | 1.72 s |
 
-### 5.2 Classification Report
+Training times are observations from the recorded run, not general performance benchmarks.
 
-**Basic RNN**
+### Confusion matrices
 
-| Class | Precision | Recall | F1-Score |
-|---|---:|---:|---:|
-| Negative | 0.54 | 0.65 | 0.59 |
-| Positive | 0.87 | 0.81 | 0.84 |
-
-**LSTM**
-
-| Class | Precision | Recall | F1-Score |
-|---|---:|---:|---:|
-| Negative | 0.58 | 0.55 | 0.56 |
-| Positive | 0.84 | 0.86 | 0.85 |
-
-### 5.3 Confusion Matrices
-
-Rows represent actual labels (negative, positive), while columns represent predicted labels (negative, positive).
+Rows represent actual labels and columns represent predicted labels. The label order is negative, positive.
 
 **Basic RNN**
-
 ```text
 [[13  7]
  [11 46]]
 ```
 
 **LSTM**
-
 ```text
 [[11  9]
  [ 8 49]]
 ```
 
-### 5.4 Performance Analysis
+### Interpretation
 
-The LSTM achieved slightly higher test accuracy (77.92%) compared with Basic RNN (76.62%).
+The LSTM achieved slightly higher accuracy and positive-class recall/F1. The Basic RNN achieved higher positive precision and macro F1. Both models had difficulty identifying negative feedback, and the difference in overall performance is small. These results do not establish that LSTM will outperform Basic RNN on other datasets.
 
-It also achieved higher positive-class recall and F1-score. However, Basic RNN achieved slightly higher positive precision and macro F1-score.
+The metrics are also based on a relatively small test set, so they should be interpreted cautiously. The full recorded metrics are available in [Artifacts/metrics.json](Artifacts/metrics.json), and the confusion matrices and training curves are in the [Results](Results/) directory.
 
-Both models struggled to identify negative feedback accurately. Basic RNN correctly classified 13 out of 20 negative examples, while LSTM correctly classified 11.
+## 6. Repository Structure
 
-Overall, LSTM performed slightly better on some evaluation metrics, but the difference between the two models was small. Neither model can be considered an unqualified winner.
-
-## 6. Installation and Execution Instructions
-
-### Prerequisites
-
-- Python 3.10 or later
-- pip
-- Google Colab or Jupyter Notebook
-- Internet connection to download the dataset
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/zeeshan020dev/Student-Feedback-Sentiment-Analysis.git
-
-cd Student-Feedback-Sentiment-Analysis
-```
-
-### Step 2: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 3: Download the Dataset
-
-Download the cleaned dataset from:
-
-[Student Feedback Sentiment Dataset – Hugging Face](https://huggingface.co/datasets/Hannes111/student_feedback_sentiment)
-
-Upload the CSV file named:
-
-`student_feedback_sentiment.csv`
-
-The notebook will prompt you to upload the dataset when running in Google Colab.
-
-### Step 4: Run the Notebook
-
-Open the notebook located in the `notebook` directory:
-
-`notebook/Student_Feedback_Sentiment_RNN_LSTM.ipynb`
-
-You can execute it using Google Colab or Jupyter Notebook.
-
-Run all cells sequentially to preprocess the dataset, train both models, evaluate their performance, and generate the output artifacts.
-
-### Step 5: Access the Trained Models and Artifacts
-
-The project uses the following files:
-
-**Trained Models**
-
-- `models/basic_rnn.pth`
-- `models/lstm.pth`
-
-**Supporting Artifacts**
-
-- `artifacts/vocabulary.json`
-- `artifacts/config.json`
-
-**Evaluation Results**
-
-- `results/confusion_matrices.png`
-- `results/training_curves.png`
-
-These files are generated or saved through the completed notebook workflow. Their availability in the repository depends on committing the generated outputs.
-
-## 7. Deployment Link
-
-**Live Demo:** Coming soon.
-
-The deployment will provide an interface for entering student feedback and viewing the predicted sentiment.
-
-The trained model, vocabulary, and preprocessing configuration must be integrated into the inference application to ensure predictions use the same pipeline as the notebook.
-
-## 8. Limitations and Disclaimer
-
-This project is developed for educational and academic purposes only.
-
-The dataset is relatively small and imbalanced, with fewer negative examples than positive examples in the test set.
-
-The evaluation results should therefore be interpreted cautiously. The models have not been validated for production use or real-world institutional decision-making.
-
-The observed training times are from individual runs and should not be treated as general performance benchmarks.
-
-The models should be considered experimental prototypes rather than reliable automated evaluators of student feedback.
-
-## Repository Structure
+The following reflects the files currently committed to this repository. Folder capitalization matters on case-sensitive systems.
 
 ```text
 Student-Feedback-Sentiment-Analysis/
@@ -274,27 +120,86 @@ Student-Feedback-Sentiment-Analysis/
 │   └── Student_Feedback_Sentiment_RNN_LSTM.ipynb
 │
 ├── models/
-│   ├── basic_rnn.pth
-│   └── lstm.pth
+│   ├── rnn_model.pth
+│   └── lstm_model.pth
 │
-├── artifacts/
+├── Artifacts/
 │   ├── vocabulary.json
-│   └── config.json
+│   ├── config.json
+│   └── metrics.json
 │
-├── results/
+├── Results/
 │   ├── confusion_matrices.png
-│   └── training_curves.png
+│   ├── rnn_training_curves.png
+│   └── lstm_training_curves.png
 │
 ├── README.md
 ├── requirements.txt
-└── .gitignore
+├── LICENSE
+├── .gitignore
+└── .gitattributes
 ```
+
+### Key files
+
+- **Notebook:** preprocessing, model definitions, training, evaluation, prediction examples, and artifact generation.
+- **models/:** saved PyTorch state-dictionary weights for the RNN and LSTM.
+- **Artifacts/vocabulary.json:** token-to-index vocabulary used by the trained models.
+- **Artifacts/config.json:** model and preprocessing configuration.
+- **Artifacts/metrics.json:** recorded test metrics.
+- **Results/:** confusion matrix and separate training-curve plots.
+
+The committed model weights, vocabulary, configuration, metrics, and plots are the saved outputs from the recorded experiment. When rerunning the notebook, it creates a `student_feedback_project/` working directory and packages its generated outputs into `student_feedback_project_artifacts.zip`; those generated files are not automatically written into the repository's root-level folders.
+
+## 7. Installation and Execution
+
+### Requirements
+
+- Python 3.10 or later
+- pip
+- Google Colab or Jupyter Notebook
+- The dataset CSV file
+
+### Clone the repository
+
+```bash
+git clone https://github.com/zeeshan020dev/Student-Feedback-Sentiment-Analysis.git
+cd Student-Feedback-Sentiment-Analysis
+```
+
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the notebook
+
+Open `notebook/Student_Feedback_Sentiment_RNN_LSTM.ipynb` in Google Colab or Jupyter Notebook. Run the cells in order and upload `student_feedback_sentiment.csv` when prompted.
+
+The notebook trains both models, evaluates them on the held-out test set, displays predictions, saves model weights and supporting outputs in its working directory, and creates a ZIP archive of the generated artifacts.
+
+## 8. Limitations
+
+- The dataset is relatively small and imbalanced.
+- Sentiment labels may be subjective or ambiguous.
+- Performance on this test set may not generalize to other institutions or feedback sources.
+- The models are educational prototypes and have not been validated for production use or high-stakes institutional decisions.
+- The repository does not include the source CSV; users must obtain it from the linked dataset source and comply with its terms.
+
+## 9. Technologies
+
+- Python
+- PyTorch
+- Pandas and NumPy
+- Scikit-learn
+- Matplotlib and Seaborn
+- Google Colab / Jupyter Notebook
 
 ## Author
 
 **Muhammad Zeeshan Islam**
 
 - GitHub: [@zeeshan020dev](https://github.com/zeeshan020dev)
-- Project Repository: [Student-Feedback-Sentiment-Analysis](https://github.com/zeeshan020dev/Student-Feedback-Sentiment-Analysis)
+- Repository: [Student-Feedback-Sentiment-Analysis](https://github.com/zeeshan020dev/Student-Feedback-Sentiment-Analysis)
 
-If you find this project useful, consider giving the repository a star.
