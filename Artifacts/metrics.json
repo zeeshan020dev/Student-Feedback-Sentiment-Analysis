@@ -1,0 +1,20 @@
+{
+  "Basic RNN": {
+    "Accuracy": 0.7662337662337663,
+    "Precision (positive)": 0.8679245283018868,
+    "Recall (positive)": 0.8070175438596491,
+    "F1 (positive)": 0.8363636363636363,
+    "Macro F1": 0.7136363636363636,
+    "Weighted F1": 0.7726092089728454,
+    "Training time (seconds)": 2.830106496810913
+  },
+  "LSTM": {
+    "Accuracy": 0.7792207792207793,
+    "Precision (positive)": 0.8448275862068966,
+    "Recall (positive)": 0.8596491228070176,
+    "F1 (positive)": 0.8521739130434782,
+    "Macro F1": 0.7081382385730212,
+    "Weighted F1": 0.7773501860458382,
+    "Training time (seconds)": 1.7207486629486084
+  }
+}
