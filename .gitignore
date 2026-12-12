@@ -6,4 +6,3 @@ venv/
 .DS_Store
 student_feedback_sentiment.csv
 student_feedback_project/
-*.pth
