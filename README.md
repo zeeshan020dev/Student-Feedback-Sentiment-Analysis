@@ -116,6 +116,7 @@ The following reflects the files currently committed to this repository. Folder 
 ```text
 Student-Feedback-Sentiment-Analysis/
 │
+├── app.py
 ├── notebook/
 │   └── Student_Feedback_Sentiment_RNN_LSTM.ipynb
 │
@@ -142,7 +143,8 @@ Student-Feedback-Sentiment-Analysis/
 
 ### Key files
 
-- **app.py:** Streamlit inference interface for testing either trained model or comparing both models.\n- **Notebook:** preprocessing, model definitions, training, evaluation, prediction examples, and artifact generation.
+- **app.py:** Streamlit inference interface for testing either trained model or comparing both models.
+- **Notebook:** preprocessing, model definitions, training, evaluation, prediction examples, and artifact generation.
 - **models/:** saved PyTorch state-dictionary weights for the RNN and LSTM.
 - **Artifacts/vocabulary.json:** token-to-index vocabulary used by the trained models.
 - **Artifacts/config.json:** model and preprocessing configuration.
