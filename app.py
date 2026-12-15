@@ -3,6 +3,13 @@ import re
 from pathlib import Path
 
 import streamlit as st
+
+st.set_page_config(
+    page_title="Student Feedback Sentiment Analysis",
+    page_icon="🎓",
+    layout="centered",
+)
+
 import torch
 import torch.nn as nn
 from torch.nn.utils.rnn import pack_padded_sequence
@@ -116,8 +123,8 @@ def load_models_and_assets():
     lstm_model = LSTMModel(vocab_size, embedding_dim, hidden_dim, padding_index)
 
     # These are state_dict files produced by the training notebook.
-    rnn_state = torch.load(MODEL_DIR / "rnn_model.pth", map_location=DEVICE)
-    lstm_state = torch.load(MODEL_DIR / "lstm_model.pth", map_location=DEVICE)
+    rnn_state = torch.load(MODEL_DIR / "rnn_model.pth", map_location=DEVICE, weights_only=True)
+    lstm_state = torch.load(MODEL_DIR / "lstm_model.pth", map_location=DEVICE, weights_only=True)
 
     rnn_model.load_state_dict(rnn_state)
     lstm_model.load_state_dict(lstm_state)
@@ -144,12 +151,6 @@ def predict_sentiment(text, model, vocabulary, config):
     score = positive_score if label == "Positive" else 1.0 - positive_score
     return label, score, positive_score
 
-
-st.set_page_config(
-    page_title="Student Feedback Sentiment Analysis",
-    page_icon="🎓",
-    layout="centered",
-)
 
 st.title("🎓 Student Feedback Sentiment Analysis")
 st.caption("Compare Basic RNN and LSTM models trained with PyTorch.")
