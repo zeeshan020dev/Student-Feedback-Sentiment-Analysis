@@ -167,8 +167,25 @@ Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) using the Gi
 Select **Create app** and choose `zeeshan020dev/Student-Feedback-Sentiment-Analysis`.
 Set the branch to `main` (or the repository's default branch) and the main file path to `app.py`. 
 Select **Deploy** and wait for the dependencies and model files to load.
-Test both models with several feedback examples, then copy the public app URL into this README.
+The deployed application is available at [Student Feedback Sentiment Analysis – Streamlit](https://student-feedback-sentiment-analysis.streamlit.app/).
 The app runs inference on CPU and does not require the training CSV. The model weights and preprocessing artifacts must remain in the repository at their documented paths.
+
+## 10. Project Verification Resources
+
+The following public links provide the dataset sources, implementation, written report, presentation slides, and narrated walkthrough.
+
+### Dataset
+- [Cleaned student feedback sentiment dataset – Hugging Face](https://huggingface.co/datasets/Hannes111/student_feedback_sentiment)
+- [Original Student Feedback Dataset – Kaggle](https://www.kaggle.com/datasets/brarajit18/student-feedback-dataset)
+
+### Project deliverables
+- [GitHub repository and source code](https://github.com/zeeshan020dev/Student-Feedback-Sentiment-Analysis)
+- [Project report – Google Docs](https://docs.google.com/document/d/1uOZLt-zUA0BO6PqeOgyBRK_NrZeBK5ER/edit)
+- [Presentation slides – Google Slides](https://docs.google.com/presentation/d/1JK7QG_PFaplS1WlS2VgxWAHRrOncKccz/edit)
+- [Narrated project presentation – YouTube](https://youtu.be/jtD0_CvUVTA)
+- [Live Streamlit application](https://student-feedback-sentiment-analysis.streamlit.app/)
+
+**Dataset disclosure:** The project uses a public third-party dataset. The feedback was not personally collected by the author. Access to the Google Docs and Slides deliverables depends on their Google Drive sharing permissions.
 
 ## 8. Installation and Notebook Execution
 
@@ -206,7 +223,7 @@ The notebook trains both models, evaluates them on the held-out test set, displa
 - The models are educational prototypes and have not been validated for production use or high-stakes institutional decisions.
 - The repository does not include the source CSV; users must obtain it from the linked dataset source and comply with its terms.
 
-## 10. Technologies
+## 11. Technologies
 
 - Python
 - PyTorch
@@ -215,7 +232,7 @@ The notebook trains both models, evaluates them on the held-out test set, displa
 - Matplotlib and Seaborn
 - Google Colab / Jupyter Notebook
 
-## 11. Author
+## 12. Author
 
 Click the box below to visit the author's GitHub profile and explore more projects, open-source work, and contributions.
 
