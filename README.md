@@ -142,7 +142,7 @@ Student-Feedback-Sentiment-Analysis/
 
 ### Key files
 
-- **Notebook:** preprocessing, model definitions, training, evaluation, prediction examples, and artifact generation.
+- **app.py:** Streamlit inference interface for testing either trained model or comparing both models.\n- **Notebook:** preprocessing, model definitions, training, evaluation, prediction examples, and artifact generation.
 - **models/:** saved PyTorch state-dictionary weights for the RNN and LSTM.
 - **Artifacts/vocabulary.json:** token-to-index vocabulary used by the trained models.
 - **Artifacts/config.json:** model and preprocessing configuration.
@@ -151,7 +151,7 @@ Student-Feedback-Sentiment-Analysis/
 
 The committed model weights, vocabulary, configuration, metrics, and plots are the saved outputs from the recorded experiment. When rerunning the notebook, it creates a `student_feedback_project/` working directory and packages its generated outputs into `student_feedback_project_artifacts.zip`; those generated files are not automatically written into the repository's root-level folders.
 
-## 7. Installation and Execution
+## 7. Run and Deploy the Web Application\n\nThe repository includes a Streamlit application that loads the committed RNN/LSTM weights, vocabulary, and model configuration. It uses the same tokenizer and sequence encoding as the training notebook.\n\n### Run locally\n\n```bash\npip install -r requirements.txt\nstreamlit run app.py\n```\n\n### Deploy with Streamlit Community Cloud\n\n1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) using the GitHub account that can access this repository.\n2. Select **Create app** and choose `zeeshan020dev/Student-Feedback-Sentiment-Analysis`.\n3. Set the branch to `main` (or the repository's default branch) and the main file path to `app.py`.\n4. Select **Deploy** and wait for the dependencies and model files to load.\n5. Test both models with several feedback examples, then copy the public app URL into this README.\n\nThe app runs inference on CPU and does not require the training CSV. The model weights and preprocessing artifacts must remain in the repository at their documented paths.\n\n## 8. Installation and Notebook Execution
 
 ### Requirements
 
@@ -179,7 +179,7 @@ Open `notebook/Student_Feedback_Sentiment_RNN_LSTM.ipynb` in Google Colab or Jup
 
 The notebook trains both models, evaluates them on the held-out test set, displays predictions, saves model weights and supporting outputs in its working directory, and creates a ZIP archive of the generated artifacts.
 
-## 8. Limitations
+## 9. Limitations
 
 - The dataset is relatively small and imbalanced.
 - Sentiment labels may be subjective or ambiguous.
@@ -187,7 +187,7 @@ The notebook trains both models, evaluates them on the held-out test set, displa
 - The models are educational prototypes and have not been validated for production use or high-stakes institutional decisions.
 - The repository does not include the source CSV; users must obtain it from the linked dataset source and comply with its terms.
 
-## 9. Technologies
+## 10. Technologies
 
 - Python
 - PyTorch
@@ -196,7 +196,7 @@ The notebook trains both models, evaluates them on the held-out test set, displa
 - Matplotlib and Seaborn
 - Google Colab / Jupyter Notebook
 
-## Author
+## 11. Author
 
 Click the box below to visit the author's GitHub profile and explore more projects, open-source work, and contributions.
 
