@@ -219,7 +219,7 @@ with st.expander("About this project"):
           unknown-token handling, truncation and padding.
         - **Model files:** The trained state dictionaries and vocabulary/configuration
           artifacts from the project repository.
-        
+
         The models were trained and evaluated on a relatively small,
         third-party student-feedback dataset. Predictions may be inaccurate,
         especially for ambiguous or out-of-domain comments.
@@ -227,4 +227,25 @@ with st.expander("About this project"):
     )
 
 st.divider()
+st.header("📚 Project Resources")
+st.write("Use the links below to review the dataset, implementation, report, slides, and presentation.")
+
+st.markdown(
+    """
+    **Dataset**
+    - [Cleaned dataset – Hugging Face](https://huggingface.co/datasets/Hannes111/student_feedback_sentiment)
+    - [Original dataset – Kaggle](https://www.kaggle.com/datasets/brarajit18/student-feedback-dataset)
+
+    **Project documentation**
+    - [GitHub repository and source code](https://github.com/zeeshan020dev/Student-Feedback-Sentiment-Analysis)
+    - [Project report (Google Docs)](https://docs.google.com/document/d/1uOZLt-zUA0BO6PqeOgyBRK_NrZeBK5ER/edit)
+    - [Presentation slides (Google Slides)](https://docs.google.com/presentation/d/1JK7QG_PFaplS1WlS2VgxWAHRrOncKccz/edit)
+    - [Narrated project presentation (YouTube)](https://youtu.be/jtD0_CvUVTA)
+    """
+)
+
+st.caption(
+    "Dataset disclosure: this project uses a public third-party dataset; "
+    "the feedback was not personally collected by the author."
+)
 st.caption("Student Feedback Sentiment Analysis | Academic Deep Learning Project")
